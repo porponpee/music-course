@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงทะเบียนคอร์สเรียนดนตรี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37; /* สีทองเครื่องเป่า/สายกีตาร์ */
+            --bg-color: #1a1a1a; /* สีดำสตูดิโอ */
+            --form-bg: #2d2d2d;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 20% 30%, #333 0%, #1a1a1a 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--form-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 500px;
+            border-top: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ตกแต่งด้วยรูปทรงคล้ายแผ่นเสียงเบาๆ */
+        .container::before {
+            content: '♪';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 100px;
+            color: rgba(212, 175, 55, 0.05);
+            transform: rotate(20deg);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Prompt', sans-serif;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #f1c40f;
+            transform: translateY(-2px);
+        }
+
+        #success-msg {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="form-content">
+        <h2>คอร์สเรียนดนตรี</h2>
+        
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {showSuccess();}"></iframe>
+
+        <form action="https://docs.google.com/forms/d/e/1FAIpQLSdYl8EcAj6MxklD_hSFdS_OhceKDLFRaBu4zXoQ8TBAaUOTZw/formResponse" 
+              method="post" 
+              target="hidden_iframe" 
+              onsubmit="submitted=true;">
+
+            <div class="form-group">
+                <label>เลือกเครื่องดนตรี</label>
+                <select name="entry.1111111" required>
+                    <option value="" disabled selected>เลือกวิชาที่สนใจ...</option>
+                    <option value="กีตาร์ไฟฟ้า">กีตาร์ไฟฟ้า</option>
+                    <option value="เบส">เบส</option>
+                    <option value="กลองชุด">กลองชุด</option>
+                    <option value="เปียโน">เปียโน</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>รหัสนักศึกษา / ชื่อผู้สมัคร</label>
+                <input type="text" name="entry.2222222" placeholder="กรอกข้อมูลของคุณ" required>
+            </div>
+
+            <div class="form-group">
+                <label>ระดับพื้นฐาน</label>
+                <select name="entry.3333333">
+                    <option value="ไม่มีพื้นฐาน">ไม่มีพื้นฐาน (Beginner)</option>
+                    <option value="มีพื้นฐานบ้าง">มีพื้นฐานบ้าง (Intermediate)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>วันที่สะดวกเริ่มเรียน</label>
+                <input type="date" name="entry.4444444" required>
+            </div>
+
+            <button type="submit">ยืนยันการสมัครเรียน</button>
+        </form>
+    </div>
+
+    <div id="success-msg">
+        <p style="font-size: 40px;">🎸</p>
+        <h3>ลงทะเบียนสำเร็จ!</h3>
+        <p>เราได้รับข้อมูลของคุณแล้ว แล้วพบกันในคลาสเรียน</p>
+        <button onclick="location.reload()" style="background:none; border:1px solid var(--primary-color); color:var(--primary-color); width: auto; padding: 10px 20px;">กลับหน้าหลัก</button>
+    </div>
+</div>
+
+<script>
+    var submitted = false;
+    function showSuccess() {
+        document.getElementById('form-content').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
